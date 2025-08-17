@@ -3,8 +3,12 @@ const User = require("../models/User");
 
 const submitUser = async (req, res) => {
   try {
-    const { name, email } = req.body;
-    const newUser = new User({ name, email });
+    const { name, email, password, role } = req.body;
+
+    // Hash password before storing it
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const newUser = new User({ name, email, password: hashedPassword, role });
+
     await newUser.save();
     res
       .status(201)
@@ -14,13 +18,21 @@ const submitUser = async (req, res) => {
     res.status(500).json({ message: "Internal server error" });
   }
 };
-const getUsers = async (req, res) => {
+const loginUser = async (req, res) => {
   try {
-    const users = await User.find();
-    res.status(200).json(users);
+    const { email, password } = req.body;
+
+    const user = await User.findOne({ email });
+    if (!user) return res.status(400).json({ message: "User not found" });
+
+    const isMatch = await bcrypt.compare(password, user.password);
+    if (!isMatch)
+      return res.status(400).json({ message: "Invalid credentials" });
+
+    res.status(200).json({ message: "Login successful", role: user.role });
   } catch (error) {
-    console.error("Error fetching users:", error);
+    console.error("Error logging in user:", error);
     res.status(500).json({ message: "Internal server error" });
   }
 };
-module.exports = { submitUser, getUsers };
+module.exports = { submitUser, loginUser };
