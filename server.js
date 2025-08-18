@@ -3,6 +3,7 @@ const cors = require("cors");
 const bodyParser = require("body-parser");
 
 const db = require("./Config/db");
+const propertyRoutes = require("./Routes/property");
 
 const app = express();
 
@@ -15,6 +16,7 @@ db();
 
 // Routes (you can add more routes later here)
 app.use("/api", require("./Routes/user"));
+app.use("/api", propertyRoutes);
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
