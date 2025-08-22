@@ -1,0 +1,26 @@
+# Node modules
+node_modules/
+
+# Logs
+logs/
+*.log
+
+# Environment files
+.env
+
+# npm logs
+npm-debug.log*
+
+# VS Code settings
+.vscode/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Package lock and yarn lock
+package-lock.json
+yarn.lock
+
+# Optional: coverage directory for testing tools
+coverage/
