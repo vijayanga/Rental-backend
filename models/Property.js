@@ -18,6 +18,10 @@ const PropertySchema = new mongoose.Schema({
     enum: ["Available", "Not Available"],
     required: true,
   },
+  image: {
+    type: String,
+    required: false,
+  }, // Store Cloudinary image URL
 });
 
 module.exports = mongoose.model("Property", PropertySchema);
