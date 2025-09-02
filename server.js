@@ -4,6 +4,7 @@ const bodyParser = require("body-parser");
 
 const db = require("./Config/db");
 const propertyRoutes = require("./Routes/property");
+const auth = require("./middleware/auth"); // Add this line
 
 const app = express();
 
@@ -14,9 +15,12 @@ app.use(bodyParser.json());
 // Connect to MongoDB
 db();
 
-// Routes (you can add more routes later here)
+// Routes
 app.use("/api", require("./Routes/user"));
-app.use("/api", propertyRoutes);
+
+// Protect property routes with authentication
+app.use("/api", auth, propertyRoutes); // Add auth middleware here
+
 // Start server
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {

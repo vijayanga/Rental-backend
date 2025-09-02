@@ -35,6 +35,7 @@ const addProperty = async (req, res) => {
       propertyType,
       availability,
       image: imageUrl, // This will be null if no image was uploaded
+      userId: req.user._id, // Associate the property with the logged-in user
     });
 
     await newProperty.save();
@@ -54,7 +55,7 @@ const addProperty = async (req, res) => {
 // Get all properties
 const getProperties = async (req, res) => {
   try {
-    const properties = await Property.find();
+    const properties = await Property.find({ userId: req.user._id });
     res.status(200).json(properties);
   } catch (error) {
     console.error("Error fetching properties:", error);
